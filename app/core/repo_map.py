@@ -461,6 +461,19 @@ class RepoMap:
         mentioned_idents: set[str],
     ) -> list:
         """构建 MultiDiGraph 符号引用图，计算 Personalized PageRank 并排序所有 Tag."""
+
+        # chat_fnames（当前已在对话里的“焦点文件”）：
+        # 用户或 Agent 已经打开、全文已经在聊天上下文里的核心文件。
+
+        # other_fnames（仓库里“其余所有候选文件”）：
+        # 除了 chat_fnames 以外，仓库里剩下的全部代码文件——RepoMap 最终展示给大模型看的，就是从这里面挑出来的最相关文件。
+
+        # mentioned_fnames（提问/日志里“点到名的文件”）：
+        # 从用户问题或报错堆栈里正则提取出的文件名（如 payment.py），还没全文打开，但被明确点名了。
+
+        # mentioned_idents（提问/日志里“点到名的函数/类名/标识符”）：
+        # 从用户问题或堆栈里提取出来的函数名、类名（如 process_refund、OrderService）。
+
         # 它把所有文件的函数定义与调用关系连接成一张庞大的有向网络图，然后运行 Google 著名的 PageRank 算法，
         # 给全仓库的每个函数、每个类打出重要性分数，并按从高到低排序。
         import networkx as nx

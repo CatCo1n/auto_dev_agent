@@ -106,6 +106,8 @@ def route_probes_edge(
 
     sends: list[Send] = []
     if "error_cache" in enabled:
+        # 第 1 个参数：目标节点名称（str）；
+        # 第 2 个参数：专门传给这一次并行实例的独立输入 state（字典或状态对象
         sends.append(
             Send(
                 "cache_probe_worker",

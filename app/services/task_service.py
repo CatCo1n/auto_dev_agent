@@ -213,6 +213,8 @@ class TaskService:
     async def stream_task(self, req: TaskStreamRequest) -> AsyncIterator[str]:
         """运行或恢复研发任务并将 LangGraph 事件映射为 SSE 流."""
         task_id = req.task_id or f"task_{uuid.uuid4().hex[:12]}"
+        # 数据源是用来连接用户数据库和查用户日志的
+        # probe_type是用来探查agent本体的错误历史以及查用户项目代码以及用户数据库的
         ds_ids = list(req.datasource_ids or [])
         # 这是防并发重复执行同一个任务的分布式互斥锁
         if not await self.task_cache_repo.acquire_task_lock(task_id):

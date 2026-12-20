@@ -11,7 +11,7 @@ EvidenceType = Literal["db_query", "log_error", "source_code", "error_cache"]
 DatasourceKind = Literal["mysql", "postgres", "elasticsearch", "log_file"]
 TaskStatus = Literal["running", "waiting_approval", "completed", "failed"]
 ApprovalDecision = Literal["approved", "rejected"]
-TaskIntent = Literal["bugfix", "feature", "qa"]
+TaskIntent = Literal["bugfix", "feature", " "]
 
 
 def derive_project_namespace(

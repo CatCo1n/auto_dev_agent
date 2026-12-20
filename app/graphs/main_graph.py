@@ -117,6 +117,11 @@ async def init_context_node(
     )
     # Git 里的 SHA 就是每次 git commit 生成的提交版本号（Commit ID），
     # 本质是对本次提交内容算出来的 SHA 哈希值（比如 a1b2c3d），用来唯一标识代码仓库在某个时间点的快照。
+    # git rev-parse HEAD（只读查询）：
+    # 不改任何东西，只是把当前 HEAD 指向的最新提交翻译成 40 位 SHA 编号打印出来（比如 a3f8c21...），用来记录动手前的起始版本号。
+    # git commit（写入提交）：
+    # 把改好的代码真正打包，在 Git 历史里创建一条全新的提交记录，生成一个新的 SHA，并把 HEAD 往前推进一格。
+    # 坑:要是上一次提交在很久以前 期间修改过代码 你查询出来的就是之前的提交版本号
     base_sha = get_head_sha(ctx["repo_root"])
     has_db = ctx["datasource_registry"].has_db_datasources()
     has_log = bool(ctx.get("es_log_index") or ctx.get("log_path"))
